@@ -85,6 +85,6 @@ Test
 - [x] Invalid inputs show feedback; valid submit shows success, no network request
 
 Ship
-- [ ] Public GitHub repo
-- [ ] GitHub Pages preview live
-- [ ] Report (not in git) and implementation notes (under 600 words)
+- [x] Public GitHub repo
+- [x] GitHub Pages preview live
+- [x] Report (not in git) and implementation notes (under 600 words)
