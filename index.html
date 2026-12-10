@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haldi &amp; Hing · Indian catering (fictional demo)</title>
+  <meta name="description" content="Haldi & Hing is a fictional home-style Indian catering kitchen. Demo site with a guest-count quote form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reusable artwork: a blue-pottery plate, drawn in currentColor -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="plate" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g fill="currentColor">
+        <ellipse cx="60" cy="36" rx="6" ry="12"/><ellipse cx="60" cy="84" rx="6" ry="12"/>
+        <ellipse cx="36" cy="60" rx="12" ry="6"/><ellipse cx="84" cy="60" rx="12" ry="6"/>
+        <ellipse cx="43" cy="43" rx="5" ry="10" transform="rotate(-45 43 43)"/>
+        <ellipse cx="77" cy="77" rx="5" ry="10" transform="rotate(-45 77 77)"/>
+        <ellipse cx="77" cy="43" rx="5" ry="10" transform="rotate(45 77 43)"/>
+        <ellipse cx="43" cy="77" rx="5" ry="10" transform="rotate(45 43 77)"/>
+        <circle cx="60" cy="60" r="7"/>
+      </g>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Haldi and Hing, back to top">HALDI<span>&amp;</span>HING</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#menu">Menus</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#enquire" class="btn btn-primary btn-small">Get a quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Indian catering · Bengaluru · since 1987</p>
+          <p class="script" lang="hi">हल्दी और हींग</p>
+          <h1 id="hero-title" class="display">Haldi &amp; Hing</h1>
+          <p class="lede">Home-style Indian food for office lunches, poojas and weddings. Cooked fresh in one kitchen, served hot for 20 to 500 guests.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#enquire">Get an instant quote</a>
+            <a class="btn btn-secondary" href="#menu">See the menus</a>
+          </div>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 400 400" role="img" aria-labelledby="thali-title">
+            <title id="thali-title">Illustration of a steel thali with six small bowls, rice and roti</title>
+            <circle class="t-plate" cx="200" cy="200" r="186"/>
+            <circle class="t-rim" cx="200" cy="200" r="168"/>
+            <circle class="t-dots" cx="200" cy="200" r="176"/>
+            <g class="t-bowl"><circle cx="200" cy="80" r="44"/><circle class="t-food" cx="200" cy="80" r="30"/></g>
+            <g class="t-bowl"><circle cx="304" cy="140" r="44"/><circle class="t-food-soft" cx="304" cy="140" r="30"/></g>
+            <g class="t-bowl"><circle cx="304" cy="260" r="44"/><circle class="t-food" cx="304" cy="260" r="30"/></g>
+            <g class="t-bowl"><circle cx="200" cy="320" r="44"/><circle class="t-food-soft" cx="200" cy="320" r="30"/></g>
+            <g class="t-bowl"><circle cx="96" cy="260" r="44"/><circle class="t-food" cx="96" cy="260" r="30"/></g>
+            <circle class="t-roti" cx="96" cy="140" r="48"/>
+            <g class="t-roti-spots"><circle cx="80" cy="126" r="5"/><circle cx="108" cy="132" r="4"/><circle cx="94" cy="156" r="6"/><circle cx="116" cy="158" r="3"/></g>
+            <ellipse class="t-rice" cx="200" cy="200" rx="58" ry="46"/>
+            <use href="#plate" x="170" y="170" width="60" height="60" class="t-motif"/>
+          </svg>
+        </figure>
+      </div>
+      <div class="wrap">
+        <ul class="facts">
+          <li><strong>20–500</strong><span>guests per event</span></li>
+          <li><strong>3</strong><span>menus, priced per guest</span></li>
+          <li><strong>0</strong><span>plastic plates, ever</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. MENUS & SERVICES -->
+    <section id="menu" class="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <p class="eyebrow">Menus &amp; services</p>
+        <h2 id="menu-title" class="display-md">Three menus, one kitchen</h2>
+        <p class="section-lede">Pick a menu, tell us the guest count, and the price is fixed per guest. Groups of 150 or more get 10% off. Every booking comes with serving staff, steel or banana-leaf serveware and clean-up.</p>
+
+        <ul class="packages">
+          <li class="package">
+            <h3>Tiffin Lunch</h3>
+            <p class="price"><strong>₹450</strong> per guest</p>
+            <p>For office lunches and small get-togethers.</p>
+            <ul class="includes">
+              <li>Dal of the day, one sabzi, jeera rice</li>
+              <li>Phulkas, salad, pickle and papad</li>
+              <li>One sweet</li>
+            </ul>
+          </li>
+          <li class="package package-featured">
+            <p class="tag">Most booked</p>
+            <h3>Festive Thali</h3>
+            <p class="price"><strong>₹850</strong> per guest</p>
+            <p>For birthdays, poojas and housewarmings.</p>
+            <ul class="includes">
+              <li>Two starters and a welcome drink</li>
+              <li>Three mains, pulao and two breads</li>
+              <li>Live chaat counter, two sweets</li>
+            </ul>
+          </li>
+          <li class="package">
+            <h3>Grand Mandap</h3>
+            <p class="price"><strong>₹1,400</strong> per guest</p>
+            <p>For weddings and big celebrations.</p>
+            <ul class="includes">
+              <li>Four starters and a live tandoor</li>
+              <li>Five mains, dum biryani, breads</li>
+              <li>Three sweets and a paan counter</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3 class="subhead">Dishes people ask for by name</h3>
+        <ul class="dishes">
+          <li class="dish dish-brand">
+            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
+            <p class="script" lang="hi">पनीर टिक्का</p>
+            <h4>Paneer Tikka</h4>
+            <p>Cottage cheese in hung-curd marinade, charred in the tandoor, mint chutney.</p>
+          </li>
+          <li class="dish dish-soft">
+            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
+            <p class="script" lang="hi">दाल मखनी</p>
+            <h4>Dal Makhani</h4>
+            <p>Black urad slow-cooked overnight on the embers, finished with butter.</p>
+          </li>
+          <li class="dish dish-brand">
+            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
+            <p class="script" lang="hi">दम बिरयानी</p>
+            <h4>Dum Biryani</h4>
+            <p>Long-grain rice and vegetables or chicken, sealed with dough and steamed.</p>
+          </li>
+          <li class="dish dish-soft">
+            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
+            <p class="script" lang="hi">बिसी बेले भात</p>
+            <h4>Bisi Bele Bath</h4>
+            <p>Our Bengaluru kitchen's own: rice, lentils and vegetables with a hing tempering.</p>
+          </li>
+          <li class="dish dish-brand">
+            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
+            <p class="script" lang="hi">छोले कुलचे</p>
+            <h4>Chole Kulche</h4>
+            <p>Spiced chickpeas with soft kulchas fresh off the tawa, pickled onion.</p>
+          </li>
+          <li class="dish dish-soft">
+            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
+            <p class="script" lang="hi">गाजर का हलवा</p>
+            <h4>Gajar Halwa</h4>
+            <p>Winter carrots cooked down in milk and ghee, cardamom and cashew.</p>
+          </li>
+        </ul>
+
+        <div id="story" class="story">
+          <h3 class="subhead">Our story: from one tiffin to five hundred plates</h3>
+          <ol class="timeline">
+            <li>
+              <p class="year" aria-hidden="true">1987</p>
+              <h4><span class="visually-hidden">1987: </span>Ammamma's tiffins</h4>
+              <p>Shanta Rao packs twelve steel tiffins a day for her neighbours. Her rule: every dal gets a pinch of hing, fried in ghee, last thing before the lid goes on.</p>
+            </li>
+            <li>
+              <p class="year" aria-hidden="true">1998</p>
+              <h4><span class="visually-hidden">1998: </span>The first wedding</h4>
+              <p>A neighbour's daughter gets married and asks for "the tiffin food, for 300". The family cooks for three days on borrowed stoves.</p>
+            </li>
+            <li>
+              <p class="year" aria-hidden="true">2011</p>
+              <h4><span class="visually-hidden">2011: </span>A name on the door</h4>
+              <p>Her grandson opens a proper kitchen and names it after the two spices she never cooked without: haldi for colour, hing for depth.</p>
+            </li>
+            <li>
+              <p class="year" aria-hidden="true">2019</p>
+              <h4><span class="visually-hidden">2019: </span>No more plastic</h4>
+              <p>Every event moves to steel thalis and banana leaves. Leftovers go to a partner community kitchen the same night.</p>
+            </li>
+            <li>
+              <p class="year" aria-hidden="true">Today</p>
+              <h4><span class="visually-hidden">Today: </span>Forty cooks, same rule</h4>
+              <p>Three menus and up to 500 guests, and the hing still goes in last.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ENQUIRY -->
+    <section id="enquire" class="enquire" aria-labelledby="enquire-title">
+      <div class="wrap">
+        <p class="eyebrow">Enquiry</p>
+        <h2 id="enquire-title" class="display-md">Plan your event</h2>
+        <p class="section-lede">Fill this in for an instant estimate. This is a demo: nothing you type leaves your browser.</p>
+
+        <div class="enquire-grid">
+          <form id="quote-form" class="quote-form" method="post" novalidate>
+            <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+              <h3 class="status-title"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg> <span id="error-summary-title">Please fix these</span></h3>
+              <ul></ul>
+            </div>
+
+            <div class="fields">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+                <p class="field-error" id="f-name-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-err">
+                <p class="field-error" id="f-email-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-phone-err">
+                <p class="field-error" id="f-phone-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-eventType">Type of event</label>
+                <select id="f-eventType" name="eventType" required aria-describedby="f-eventType-err">
+                  <option value="">Choose one</option>
+                  <option value="office">Office lunch</option>
+                  <option value="birthday">Birthday</option>
+                  <option value="pooja">Pooja or housewarming</option>
+                  <option value="wedding">Wedding</option>
+                  <option value="other">Something else</option>
+                </select>
+                <p class="field-error" id="f-eventType-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-date">Event date</label>
+                <input id="f-date" name="date" type="date" required aria-describedby="f-date-hint f-date-err">
+                <p class="hint" id="f-date-hint">At least 7 days from today.</p>
+                <p class="field-error" id="f-date-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-guests">Number of guests</label>
+                <input id="f-guests" name="guests" type="number" inputmode="numeric" min="20" max="500" step="1" required aria-describedby="f-guests-hint f-guests-err">
+                <p class="hint" id="f-guests-hint">20 to 500. 10% off from 150 guests.</p>
+                <p class="field-error" id="f-guests-err" hidden></p>
+              </div>
+
+              <fieldset class="field field-full" aria-describedby="f-package-err">
+                <legend>Menu</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="package" value="tiffin"> <span>Tiffin Lunch <small>₹450 / guest</small></span></label>
+                  <label class="choice"><input type="radio" name="package" value="festive"> <span>Festive Thali <small>₹850 / guest</small></span></label>
+                  <label class="choice"><input type="radio" name="package" value="grand"> <span>Grand Mandap <small>₹1,400 / guest</small></span></label>
+                </div>
+                <p class="field-error" id="f-package-err" hidden></p>
+              </fieldset>
+
+              <div class="field field-full">
+                <label for="f-notes">Anything we should know? <span class="optional">(optional)</span></label>
+                <textarea id="f-notes" name="notes" rows="3" maxlength="600" aria-describedby="f-notes-hint f-notes-err"></textarea>
+                <p class="hint" id="f-notes-hint">Allergies, Jain or vegan guests, venue details. Up to 500 characters.</p>
+                <p class="field-error" id="f-notes-err" hidden></p>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" disabled>Send enquiry</button>
+            <noscript><p class="hint">The quote and the form need JavaScript turned on.</p></noscript>
+          </form>
+
+          <aside class="side">
+            <div class="quote-card" aria-labelledby="quote-title">
+              <h3 id="quote-title">Your estimate</h3>
+              <div id="quote-output" aria-live="polite">
+                <p class="quote-empty">Enter a guest count and pick a menu to see a price.</p>
+              </div>
+              <p class="quote-note">Estimate before GST. We confirm the final price after a call.</p>
+            </div>
+
+            <div id="success" class="success" role="status" tabindex="-1" hidden>
+              <h3 class="status-title"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> <span>Enquiry ready</span></h3>
+              <p id="success-text"></p>
+              <button type="button" class="btn btn-secondary btn-small" id="new-enquiry">Start a new enquiry</button>
+            </div>
+
+            <address class="contact">
+              <h3>Or talk to us</h3>
+              <p>14 Jeera Lane, Indiranagar<br>Bengaluru 560000</p>
+              <p><a href="mailto:hello@haldiandhing.example">hello@haldiandhing.example</a></p>
+              <p>Mon–Sat, 9am to 7pm</p>
+            </address>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="brand brand-footer">HALDI<span>&amp;</span>HING</p>
+      <p>Haldi &amp; Hing is a fictional business made for a web development assessment. Its people, prices, address and story are invented.</p>
+      <p><a href="#home">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="js/quote.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
