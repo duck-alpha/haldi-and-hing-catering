@@ -1,96 +1,110 @@
 # Color system
 
-One source of truth: [`css/tokens.css`](../css/tokens.css). No other file contains a color value
-(checked with `grep -nE '#[0-9a-fA-F]{3,8}\b|rgba?\(' css/styles.css js/*.js index.html`).
-UI components use the **aliases**, not raw shades. The only exception is the SVG artwork
-(thali and plate motif), which picks palette shades directly because it is illustration, not UI.
+One source of truth: [`css/tokens.css`](../css/tokens.css). No other stylesheet, script or page contains a
+color value. The only exception is `assets/favicon.svg`, which repeats two token values because an
+SVG file cannot read CSS variables. Check:
+`grep -nE '#[0-9a-fA-F]{3,8}\b|rgba?\(' css/styles.css js/*.js index.html` finds nothing.
 
-## Why blue
+UI components use the **aliases**. The SVG logo uses `currentColor`, so it inherits an alias too.
+Canvas effects (gold dust, confetti) read token values at runtime with `getComputedStyle`.
 
-The reference look (bold street-food posters) uses red and yellow as decoration. Our rules
-reserve red for errors and amber for warnings, so the brand is a single **blue-pottery blue**
-on cream. That keeps the poster energy and leaves the status colors meaning only one thing.
+## Why brass gold on charcoal and ivory
 
-## Primary: `Primary/50–900`
+The brief for this version was "look like cuisine, like a hotel presenting something". Hotel and
+banquet branding leans on dark rooms, warm metal and cream linen, so the palette is:
 
-| Token | Hex | Purpose |
-|---|---|---|
-| primary-50 | `#eef1fc` | Secondary-button hover, thali bowls |
-| primary-100 | `#dbe2f9` | Soft brand cards, selected menu option |
-| primary-200 | `#b5c3f1` | Links and muted text on dark blue |
-| primary-300 | `#8599e4` | Illustration fills |
-| primary-400 | `#536ed6` | Large timeline years only (large text, 4.17:1) |
-| **primary-500** | `#1f3fbf` | **Brand**: primary buttons, headings, brand text |
-| primary-600 | `#1a35a3` | Button hover, focus ring |
-| primary-700 | `#152b85` | Button pressed, quote card |
-| primary-800 | `#102167` | Text on soft brand cards |
-| primary-900 | `#0b1747` | Footer |
+- **Primary: brass gold** (haldi / turmeric), used for script lines, prices, ornaments and buttons.
+- **Neutral: warm charcoal to ivory** for dark hero, dish and footer bands, and for light reading sections.
+- **Semantic** green / amber / red only for meaning. The reference site uses red script as decoration;
+  here red stays reserved for errors, so script accents are gold.
 
-## Neutral: `Neutral/50–900` (warm grey on cream)
+## Primary: `Primary/50–900` (brass gold)
 
 | Token | Hex | Purpose |
 |---|---|---|
-| neutral-50 | `#fffcf6` | Cards, inputs, text on dark |
-| neutral-100 | `#fbf3e4` | Page background |
-| neutral-200 | `#f1e6d2` | Menus section background |
-| neutral-300 | `#ddcfb6` | Dividers, disabled button background |
-| neutral-400 | `#b8aa90` | Reserved: disabled borders |
-| neutral-500 | `#8a7e68` | Input borders (3.9:1 vs card) |
-| neutral-600 | `#675d4c` | Secondary text, hints |
-| neutral-700 | `#4b4337` | Body text, disabled button text |
-| neutral-800 | `#2f2a22` | Reserved: strong text |
-| neutral-900 | `#1c1914` | Headings |
+| primary-50 | `#fbf6ea` | Reserved: tint |
+| primary-100 | `#f5e9cc` | Selected menu option, dark-button text |
+| primary-200 | `#ebd39c` | Gold button hover; large gold script over photos |
+| **primary-300** | `#dfba69` | **Gold buttons**, gold text and links on dark |
+| primary-400 | `#d3a445` | Gold button pressed |
+| primary-500 | `#c08a2e` | Brand reference shade; borders and accents (non-text) |
+| primary-600 | `#9e6f22` | Large gold script and ornaments on light (3.93:1, large text only) |
+| primary-700 | `#7c561b` | Gold body-size text on light, focus ring on light |
+| primary-800 | `#5c3f15` | Dark button hover |
+| primary-900 | `#3e2a0e` | Reserved: deepest accent |
+
+Note on the 500 rule: dark text on Primary/500 is only 2.10:1, so (as the rules allow) the button
+uses a shade that passes: Primary/300 with Neutral/900 text, 10.00:1.
+
+## Neutral: `Neutral/50–900` (warm charcoal to ivory)
+
+| Token | Hex | Purpose |
+|---|---|---|
+| neutral-50 | `#fdfaf4` | Cards, inputs, text on dark |
+| neutral-100 | `#f7f1e6` | Light page background |
+| neutral-200 | `#ece3d3` | Reserved: subtle surface |
+| neutral-300 | `#d8ccb8` | Borders on light, disabled button background |
+| neutral-400 | `#ada08b` | Muted text on dark |
+| neutral-500 | `#7f7462` | Input borders |
+| neutral-600 | `#5e5547` | Secondary text on light |
+| neutral-700 | `#433c32` | Body text on light, borders on dark |
+| neutral-800 | `#2a2520` | Dark cards (featured menu) |
+| neutral-900 | `#17130f` | Hero, dish band, footer, headings, scrims |
+
+## Scrims (text over photos)
+
+`--scrim-strong` is Neutral/900 at 74% opacity and sits under every piece of text that is laid over a
+photo. A photo can be any colour, so the contrast script assumes the worst case, a **pure white
+pixel** under the scrim: white text still gets 7.64:1. `--scrim-soft` (35%) is decoration only.
 
 ## Semantic
 
 | Family | 50 (background) | 500 (border / icon) | 700 (text) | Used for |
 |---|---|---|---|---|
-| Success | `#e9f6ee` | `#1e8a4c` | `#146037` | "Enquiry ready" message |
-| Warning | `#fff4dc` | `#b86e00` | `#7d4b00` | Defined, not needed on this page yet |
+| Success | `#e9f6ee` | `#1e8a4c` | `#146037` | "Enquiry ready" message (confetti includes success-500) |
+| Warning | `#fff4dc` | `#b85c00` | `#7d3f00` | Defined, not needed on this page yet |
 | Error | `#fdecec` | `#c62828` | `#931c1c` | Error summary, field errors, invalid borders |
 
-Status is never shown by color alone: every error and success message has an icon and text.
+Status is never shown by colour alone: every error and success message has an icon and text.
 
-## Aliases (what components use)
+## States
 
-`--bg-default`, `--bg-subtle`, `--bg-surface`, `--bg-brand`, `--bg-brand-soft`, `--bg-inverse`,
-`--text-primary`, `--text-body`, `--text-secondary`, `--text-brand`, `--text-on-brand`,
-`--text-on-brand-soft`, `--text-on-inverse`, `--text-link-on-inverse`, `--text-decor`,
-`--border-default`, `--border-input`, `--border-strong`, `--border-on-inverse`,
-`--btn-primary-bg` / `-hover` / `-active`, `--btn-primary-text`, `--btn-secondary-text`,
-`--btn-secondary-bg-hover`, `--btn-disabled-bg`, `--btn-disabled-text`,
-`--focus-ring`, `--focus-ring-on-dark`, `--status-*`.
-
-States: default `500` → hover `600` → pressed `700`; focus is a 3px `primary-600` ring
-(`neutral-50` on dark surfaces); disabled is `neutral-300` / `neutral-700`; error is `error-500`.
+Gold button: default 300 → hover 200 → pressed 400. Dark button: Neutral/900 → hover Primary/800.
+Focus ring: 3px Primary/700 on light, Primary/300 on dark. Disabled: Neutral/300 with Neutral/700 text.
+Error: Error/500 border plus Error/700 message.
 
 ## Contrast (output of `node scripts/check-contrast.js`)
 
 ```
-PASS  15.89:1  (min 4.5)  neutral-900 on neutral-100  headings on page
-PASS   8.83:1  (min 4.5)  neutral-700 on neutral-100  body text on page
-PASS   5.86:1  (min 4.5)  neutral-600 on neutral-100  secondary text on page
-PASS   5.23:1  (min 4.5)  neutral-600 on neutral-200  secondary text on subtle section
-PASS   9.51:1  (min 4.5)  neutral-700 on neutral-50  body text on cards
-PASS   6.32:1  (min 4.5)  neutral-600 on neutral-50  hints on cards
-PASS   7.55:1  (min 4.5)  primary-500 on neutral-100  brand text / links on page
-PASS   8.13:1  (min 4.5)  primary-500 on neutral-50  brand text on cards
-PASS   8.13:1  (min 4.5)  neutral-50 on primary-500  primary button text
-PASS   9.85:1  (min 4.5)  neutral-50 on primary-600  primary button hover
-PASS  11.95:1  (min 4.5)  neutral-50 on primary-700  primary button active / quote card
-PASS  11.33:1  (min 4.5)  primary-800 on primary-100  text on soft brand cards
-PASS   7.39:1  (min 4.5)  primary-500 on primary-50  secondary button hover
-PASS  16.70:1  (min 4.5)  neutral-50 on primary-900  footer text
-PASS   9.81:1  (min 4.5)  primary-200 on primary-900  footer links
-PASS   7.02:1  (min 4.5)  primary-200 on primary-700  muted text on quote card
-PASS   4.17:1  (min 3)  primary-400 on neutral-100  large timeline years (large text)
-PASS   6.34:1  (min 4.5)  neutral-700 on neutral-300  disabled button text
-PASS   3.90:1  (min 3)  neutral-500 on neutral-50  input border vs card (non-text 3:1)
-PASS   9.15:1  (min 3)  primary-600 on neutral-100  focus ring vs page (non-text 3:1)
-PASS   9.85:1  (min 3)  primary-600 on neutral-50  focus ring vs card (non-text 3:1)
+PASS  16.44:1  (min 4.5)  neutral-900 on neutral-100  headings on light page
+PASS   9.67:1  (min 4.5)  neutral-700 on neutral-100  body text on light page
+PASS   6.52:1  (min 4.5)  neutral-600 on neutral-100  secondary text on light page
+PASS  10.44:1  (min 4.5)  neutral-700 on neutral-50  body text on cards
+PASS   7.03:1  (min 4.5)  neutral-600 on neutral-50  hints on cards
+PASS   5.83:1  (min 4.5)  primary-700 on neutral-100  gold accent text on light page
+PASS   6.29:1  (min 4.5)  primary-700 on neutral-50  gold accent text on cards
+PASS  17.74:1  (min 4.5)  neutral-50 on neutral-900  text on darkest (hero, footer)
+PASS  14.57:1  (min 4.5)  neutral-50 on neutral-800  text on dark sections
+PASS   7.20:1  (min 4.5)  neutral-400 on neutral-900  muted text on darkest
+PASS   5.91:1  (min 4.5)  neutral-400 on neutral-800  muted text on dark sections
+PASS  10.00:1  (min 4.5)  primary-300 on neutral-900  gold script / links on darkest
+PASS   8.21:1  (min 4.5)  primary-300 on neutral-800  gold script / links on dark
+PASS  10.00:1  (min 4.5)  neutral-900 on primary-300  gold button text
+PASS  12.61:1  (min 4.5)  neutral-900 on primary-200  gold button hover
+PASS   8.07:1  (min 4.5)  neutral-900 on primary-400  gold button active
+PASS  15.32:1  (min 4.5)  primary-100 on neutral-900  dark button text
+PASS   8.00:1  (min 4.5)  primary-100 on primary-800  dark button hover
+PASS   3.93:1  (min 3)  primary-600 on neutral-100  large gold script / ornaments on light (3:1)
+PASS  15.32:1  (min 4.5)  neutral-900 on primary-100  text on soft gold (selected menu)
+PASS   7.64:1  (min 4.5)  neutral-50 on scrim-strong  white text on photo + strong scrim (white photo worst case)
+PASS   5.43:1  (min 3)  primary-200 on scrim-strong  gold script (large) on photo + strong scrim
+PASS   6.86:1  (min 4.5)  neutral-700 on neutral-300  disabled button text
+PASS   4.40:1  (min 3)  neutral-500 on neutral-50  input border vs card (non-text 3:1)
+PASS   6.29:1  (min 3)  primary-700 on neutral-50  focus ring on cards (non-text 3:1)
+PASS  10.00:1  (min 3)  primary-300 on neutral-900  focus ring on dark (non-text 3:1)
 PASS   6.85:1  (min 4.5)  success-700 on success-50  success message
-PASS   6.68:1  (min 4.5)  warning-700 on warning-50  warning message
+PASS   7.44:1  (min 4.5)  warning-700 on warning-50  warning message
 PASS   7.59:1  (min 4.5)  error-700 on error-50  error summary
-PASS   8.46:1  (min 4.5)  error-700 on neutral-50  inline field error on card
-PASS   5.49:1  (min 3)  error-500 on neutral-50  invalid input border (non-text 3:1)
+PASS   8.32:1  (min 4.5)  error-700 on neutral-50  inline field error on card
+PASS   5.40:1  (min 3)  error-500 on neutral-50  invalid input border (non-text 3:1)
 ```

@@ -1,75 +1,84 @@
-/* Haldi & Hing color system: the only file allowed to contain color values.
+/* Haldi & Hing color system: the only stylesheet allowed to contain color values.
    Documented in docs/color-system.md; contrast checked by scripts/check-contrast.js. */
 :root {
-  /* Primary (blue-pottery blue), 500 = brand */
-  --primary-50: #eef1fc;
-  --primary-100: #dbe2f9;
-  --primary-200: #b5c3f1;
-  --primary-300: #8599e4;
-  --primary-400: #536ed6;
-  --primary-500: #1f3fbf;
-  --primary-600: #1a35a3;
-  --primary-700: #152b85;
-  --primary-800: #102167;
-  --primary-900: #0b1747;
+  /* Primary: brass gold (haldi), 500 = brand */
+  --primary-50: #fbf6ea;
+  --primary-100: #f5e9cc;
+  --primary-200: #ebd39c;
+  --primary-300: #dfba69;
+  --primary-400: #d3a445;
+  --primary-500: #c08a2e;
+  --primary-600: #9e6f22;
+  --primary-700: #7c561b;
+  --primary-800: #5c3f15;
+  --primary-900: #3e2a0e;
 
-  /* Neutral (warm grey on a cream base) */
-  --neutral-50: #fffcf6;  /* cards, text on dark */
-  --neutral-100: #fbf3e4; /* page background */
-  --neutral-200: #f1e6d2; /* subtle section background */
-  --neutral-300: #ddcfb6; /* borders, dividers */
-  --neutral-400: #b8aa90; /* disabled borders */
-  --neutral-500: #8a7e68; /* disabled text, input borders */
-  --neutral-600: #675d4c; /* secondary text */
-  --neutral-700: #4b4337; /* body text */
-  --neutral-800: #2f2a22; /* strong text */
-  --neutral-900: #1c1914; /* headings */
+  /* Neutral: warm charcoal to ivory */
+  --neutral-50: #fdfaf4;  /* cards, text on dark */
+  --neutral-100: #f7f1e6; /* light page background */
+  --neutral-200: #ece3d3; /* subtle surfaces */
+  --neutral-300: #d8ccb8; /* borders on light */
+  --neutral-400: #ada08b; /* muted text on dark */
+  --neutral-500: #7f7462; /* input borders */
+  --neutral-600: #5e5547; /* secondary text on light */
+  --neutral-700: #433c32; /* body text on light */
+  --neutral-800: #2a2520; /* dark sections */
+  --neutral-900: #17130f; /* darkest: hero, footer, headings */
 
   /* Semantic: meaning only, never decoration */
   --success-50: #e9f6ee;
   --success-500: #1e8a4c;
   --success-700: #146037;
   --warning-50: #fff4dc;
-  --warning-500: #b86e00;
-  --warning-700: #7d4b00;
+  --warning-500: #b85c00;
+  --warning-700: #7d3f00;
   --error-50: #fdecec;
   --error-500: #c62828;
   --error-700: #931c1c;
 
+  /* Scrims: neutral-900 at fixed alpha, laid over photos so text stays readable */
+  --scrim-strong: rgb(23 19 15 / 0.74);
+  --scrim-soft: rgb(23 19 15 / 0.35); /* decoration only, never under text */
+  --scrim-clear: rgb(23 19 15 / 0);
+
   /* Aliases: components use these, not the raw shades above */
   --bg-default: var(--neutral-100);
-  --bg-subtle: var(--neutral-200);
   --bg-surface: var(--neutral-50);
-  --bg-brand: var(--primary-500);
+  --bg-subtle: var(--neutral-200);
+  --bg-dark: var(--neutral-800);
+  --bg-darkest: var(--neutral-900);
   --bg-brand-soft: var(--primary-100);
-  --bg-inverse: var(--primary-900);
 
   --text-primary: var(--neutral-900);
   --text-body: var(--neutral-700);
   --text-secondary: var(--neutral-600);
-  --text-brand: var(--primary-500);
-  --text-on-brand: var(--neutral-50);
-  --text-on-brand-soft: var(--primary-800);
-  --text-on-inverse: var(--neutral-50);
-  --text-link-on-inverse: var(--primary-200);
-  --text-decor: var(--primary-400); /* large display numerals only */
+  --text-accent: var(--primary-700);         /* gold text on light */
+  --text-accent-large: var(--primary-600);   /* large gold script and ornaments on light */
+  --text-on-dark: var(--neutral-50);
+  --text-on-dark-muted: var(--neutral-400);
+  --text-accent-on-dark: var(--primary-300); /* gold text on dark */
+  --text-accent-on-photo: var(--primary-200);/* large gold script over a strong scrim */
+  --text-on-brand: var(--neutral-900);       /* text on gold buttons */
 
   --border-default: var(--neutral-300);
   --border-input: var(--neutral-500);
-  --border-strong: var(--primary-500);
-  --border-on-inverse: var(--primary-500); /* dividers inside the dark quote card */
+  --border-accent: var(--primary-500);
+  --border-on-dark: var(--neutral-700);
 
-  --btn-primary-bg: var(--primary-500);
-  --btn-primary-bg-hover: var(--primary-600);
-  --btn-primary-bg-active: var(--primary-700);
-  --btn-primary-text: var(--neutral-50);
-  --btn-secondary-text: var(--primary-500);
-  --btn-secondary-bg-hover: var(--primary-50);
+  --btn-primary-bg: var(--primary-300);
+  --btn-primary-bg-hover: var(--primary-200);
+  --btn-primary-bg-active: var(--primary-400);
+  --btn-primary-text: var(--neutral-900);
+  --btn-ghost-text: var(--neutral-50);
+  --btn-ghost-border: var(--primary-300);
+  --btn-dark-bg: var(--neutral-900);         /* primary action on light surfaces */
+  --btn-dark-bg-hover: var(--primary-800);
+  --btn-dark-text: var(--primary-100);
   --btn-disabled-bg: var(--neutral-300);
   --btn-disabled-text: var(--neutral-700);
 
-  --focus-ring: var(--primary-600);
-  --focus-ring-on-dark: var(--neutral-50);
+  --focus-ring: var(--primary-700);
+  --focus-ring-on-dark: var(--primary-300);
 
   --status-success-bg: var(--success-50);
   --status-success-text: var(--success-700);

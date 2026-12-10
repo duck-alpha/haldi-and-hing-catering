@@ -13,21 +13,25 @@ caters offices, poojas and weddings for 20 to 500 guests.
 - Goal of the site: explain the menus, tell the kitchen's story, and turn a visitor into
   an enquiry with an instant price estimate.
 - Tone: warm, confident, a little playful. Short sentences.
-- Look: inspired by Jaipur blue pottery: royal-blue ink on cream, heavy condensed caps,
-  Devanagari dish names above the English ones.
+- Look (version 2): a hotel banquet brochure. Full-bleed food photography, brass gold on
+  charcoal and ivory, script accent lines over serif capitals, a crest logo, lots of motion.
+  Version 1 was a flat blue-pottery look; it was replaced after feedback that it felt bland.
 
-All names, people, prices, addresses, phone numbers and dates are fictional.
+All names, people, prices, addresses, phone numbers and dates are fictional. Photos are
+credited Unsplash stock images and do not show this business.
 
 ## 2. Sitemap (one page, three sections)
 
 ```
 index.html
-├── header      brand · nav (Menu, Our story, Get a quote) · mobile menu button
-├── #home       1. Hero: h1, promise, two calls to action, thali illustration, key facts
-├── #menu       2. Menus & services: 3 packages with price per guest, 6 signature dishes,
-│                  "Our story" timeline (#story, a sub-block, not a 4th section)
+├── preloader   logo draws itself, curtain opens
+├── header      crest logo · nav (Menus, Dishes, Our story, Get a quote) · mobile menu button
+├── #home       1. Hero: photo slideshow, h1, promise, two calls to action, slide controls
+├── #menu       2. Menus & services: counters, dish-name ribbon, 3 menu cards,
+│                  dish carousel (#dishes), story timeline (#story), photo strip
 ├── #enquire    3. Enquiry: quote form + live estimate + fictional contact details
-└── footer      fictional-business notice
+├── quick tab   sticky "Quick quote" link (desktop)
+└── footer      logo, fictional-business notice, photo credits
 ```
 
 ## 3. Content outline
@@ -44,23 +48,24 @@ least 7 days away. Estimate only, nothing is sent.
 ## 4. Layout sketch
 
 ```
-DESKTOP 1280px                                 MOBILE 360px
-┌──────────────────────────────────────────┐   ┌──────────────────┐
-│ HALDI&HING      Menu  Story  [Get quote] │   │ HALDI&HING   [≡] │
-├──────────────────────────────────────────┤   ├──────────────────┤
-│ HALDI & HING          ( thali svg )      │   │ HALDI &          │
-│ promise text                             │   │ HING             │
-│ [Get a quote] [See menus]                │   │ promise          │
-│ 20–500 guests | 3 menus | since 1987     │   │ [Get a quote]    │
-├──────────────────────────────────────────┤   │ ( thali )        │
-│ [Tiffin] [Festive] [Grand]   3 columns   │   ├──────────────────┤
-│ dish dish dish / dish dish dish          │   │ packages stacked │
-│ 1987 ── text | 1998 ── text ...          │   │ dishes 1 column  │
-├──────────────────────────────────────────┤   │ timeline stacked │
-│ form (2 cols of fields)  │ live quote    │   ├──────────────────┤
-│                          │ contact       │   │ form 1 column    │
-└──────────────────────────────────────────┘   │ quote below      │
-                                               └──────────────────┘
+DESKTOP 1280px                                   MOBILE 360px
+┌────────────────────────────────────────────┐   ┌──────────────────┐
+│ (crest) Haldi & Hing   Menus Dishes Story [Q]│  │ (crest) H&H  [≡] │
+│ ░░░░░░░░ full-screen photo slideshow ░░░░░░ │   │ ░░ photo ░░░░░░░ │
+│ Welcome to (script)                         │   │ Welcome to       │
+│ HALDI & HING          gold dust drifting    │   │ HALDI &          │
+│ promise · [Get quote] [Explore]        [Q]  │   │ HING             │
+│ caption        ‹ ‖ ›   ▬▬▬▬▬                │   │ [Get quote]      │
+├────────────────────────────────────────────┤   ├──────────────────┤
+│ 39 | 500 | 40 | 0   (counters on dark)      │   │ 39 | 500         │
+│ ‖ पनीर टिक्का ✦ Paneer Tikka ✦ … (moving)     │   │ ribbon           │
+│ [photo card] [dark photo card] [photo card] │   │ cards stacked    │
+│ ‹ ‖ ›  dish · dish · dish · dish →          │   │ dish carousel    │
+│ [photo] 1987 text  /  1998 text [photo]     │   │ year, photo,text │
+│ ‖ photo photo photo photo (moving) ←        │   ├──────────────────┤
+├────────────────────────────────────────────┤   │ form 1 column    │
+│ ░ spice photo ░ form (2 cols) │ estimate    │   │ estimate below   │
+└────────────────────────────────────────────┘   └──────────────────┘
 ```
 
 ## 5. Checklist
@@ -88,3 +93,12 @@ Ship
 - [x] Public GitHub repo
 - [x] GitHub Pages preview live
 - [x] Report (not in git) and implementation notes (under 600 words)
+
+Version 2 (photo-led, animated)
+- [x] Study the new reference (hotel-style catering site) and capture its feel
+- [x] Rework the color system (brass gold, charcoal, ivory) and re-check all contrast pairs
+- [x] Crest logo with draw-on animation, script + serif + Devanagari type
+- [x] Free-licence photos, each checked by eye and credited
+- [x] Hero slideshow and dish carousel with visible pause controls
+- [x] Motion kept optional (no-JS and reduced-motion safe) and colors read from tokens
+- [x] Re-test 360px / 1280px overflow, keyboard, form states, network, console

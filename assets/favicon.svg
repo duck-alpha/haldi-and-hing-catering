@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Colors mirror tokens: neutral-900 #17130f, primary-300 #dfba69 (an SVG file cannot read CSS variables) -->
+  <circle cx="32" cy="32" r="31" fill="#17130f"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#dfba69" stroke-width="2"/>
+  <path d="M32 7c3 4 3 7 0 9-3-2-3-5 0-9z" fill="#dfba69"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-style="italic" fill="#dfba69">H</text>
+</svg>

@@ -5,40 +5,53 @@ const path = require('path');
 
 const css = fs.readFileSync(path.join(__dirname, '../css/tokens.css'), 'utf8');
 const hex = Object.fromEntries([...css.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map(m => [m[1], m[2]]));
+const scrims = Object.fromEntries([...css.matchAll(/--(scrim-[\w-]+):\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/g)]
+  .map(m => [m[1], { rgb: [m[2], m[3], m[4]].map(Number), a: Number(m[5]) }]));
 
-const lum = h => {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
-    .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+const toRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+// A scrim over a photo: assume the worst case, a pure white photo pixel underneath.
+const rgbOf = name => {
+  if (hex[name]) return toRgb(hex[name]);
+  const s = scrims[name];
+  return s.rgb.map(c => c * s.a + 255 * (1 - s.a));
+};
+const lum = rgb => {
+  const [r, g, b] = rgb.map(c => c / 255).map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 const ratio = (a, b) => {
-  const [hi, lo] = [lum(hex[a]), lum(hex[b])].sort((x, y) => y - x);
+  const [hi, lo] = [lum(rgbOf(a)), lum(rgbOf(b))].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 };
 
 // [text, background, minimum, where it is used]
 const pairs = [
-  ['neutral-900', 'neutral-100', 4.5, 'headings on page'],
-  ['neutral-700', 'neutral-100', 4.5, 'body text on page'],
-  ['neutral-600', 'neutral-100', 4.5, 'secondary text on page'],
-  ['neutral-600', 'neutral-200', 4.5, 'secondary text on subtle section'],
+  ['neutral-900', 'neutral-100', 4.5, 'headings on light page'],
+  ['neutral-700', 'neutral-100', 4.5, 'body text on light page'],
+  ['neutral-600', 'neutral-100', 4.5, 'secondary text on light page'],
   ['neutral-700', 'neutral-50', 4.5, 'body text on cards'],
   ['neutral-600', 'neutral-50', 4.5, 'hints on cards'],
-  ['primary-500', 'neutral-100', 4.5, 'brand text / links on page'],
-  ['primary-500', 'neutral-50', 4.5, 'brand text on cards'],
-  ['neutral-50', 'primary-500', 4.5, 'primary button text'],
-  ['neutral-50', 'primary-600', 4.5, 'primary button hover'],
-  ['neutral-50', 'primary-700', 4.5, 'primary button active / quote card'],
-  ['primary-800', 'primary-100', 4.5, 'text on soft brand cards'],
-  ['primary-500', 'primary-50', 4.5, 'secondary button hover'],
-  ['neutral-50', 'primary-900', 4.5, 'footer text'],
-  ['primary-200', 'primary-900', 4.5, 'footer links'],
-  ['primary-200', 'primary-700', 4.5, 'muted text on quote card'],
-  ['primary-400', 'neutral-100', 3, 'large timeline years (large text)'],
+  ['primary-700', 'neutral-100', 4.5, 'gold accent text on light page'],
+  ['primary-700', 'neutral-50', 4.5, 'gold accent text on cards'],
+  ['neutral-50', 'neutral-900', 4.5, 'text on darkest (hero, footer)'],
+  ['neutral-50', 'neutral-800', 4.5, 'text on dark sections'],
+  ['neutral-400', 'neutral-900', 4.5, 'muted text on darkest'],
+  ['neutral-400', 'neutral-800', 4.5, 'muted text on dark sections'],
+  ['primary-300', 'neutral-900', 4.5, 'gold script / links on darkest'],
+  ['primary-300', 'neutral-800', 4.5, 'gold script / links on dark'],
+  ['neutral-900', 'primary-300', 4.5, 'gold button text'],
+  ['neutral-900', 'primary-200', 4.5, 'gold button hover'],
+  ['neutral-900', 'primary-400', 4.5, 'gold button active'],
+  ['primary-100', 'neutral-900', 4.5, 'dark button text'],
+  ['primary-100', 'primary-800', 4.5, 'dark button hover'],
+  ['primary-600', 'neutral-100', 3, 'large gold script / ornaments on light (3:1)'],
+  ['neutral-900', 'primary-100', 4.5, 'text on soft gold (selected menu)'],
+  ['neutral-50', 'scrim-strong', 4.5, 'white text on photo + strong scrim (white photo worst case)'],
+  ['primary-200', 'scrim-strong', 3, 'gold script (large) on photo + strong scrim'],
   ['neutral-700', 'neutral-300', 4.5, 'disabled button text'],
   ['neutral-500', 'neutral-50', 3, 'input border vs card (non-text 3:1)'],
-  ['primary-600', 'neutral-100', 3, 'focus ring vs page (non-text 3:1)'],
-  ['primary-600', 'neutral-50', 3, 'focus ring vs card (non-text 3:1)'],
+  ['primary-700', 'neutral-50', 3, 'focus ring on cards (non-text 3:1)'],
+  ['primary-300', 'neutral-900', 3, 'focus ring on dark (non-text 3:1)'],
   ['success-700', 'success-50', 4.5, 'success message'],
   ['warning-700', 'warning-50', 4.5, 'warning message'],
   ['error-700', 'error-50', 4.5, 'error summary'],

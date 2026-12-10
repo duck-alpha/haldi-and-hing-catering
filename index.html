@@ -4,31 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haldi &amp; Hing · Indian catering (fictional demo)</title>
-  <meta name="description" content="Haldi & Hing is a fictional home-style Indian catering kitchen. Demo site with a guest-count quote form.">
+  <meta name="description" content="Haldi & Hing is a fictional Indian catering house. Demo site with a guest-count quote form.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    document.documentElement.classList.add('js');
+    // Safety net: never leave the preloader up, even if motion.js fails to load.
+    setTimeout(function () { document.documentElement.classList.add('is-loaded'); }, 3000);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Great+Vibes&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Reusable artwork: a blue-pottery plate, drawn in currentColor -->
+  <!-- Reusable artwork -->
   <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="plate" viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="4"/>
-      <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
-      <circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="2"/>
-      <g fill="currentColor">
-        <ellipse cx="60" cy="36" rx="6" ry="12"/><ellipse cx="60" cy="84" rx="6" ry="12"/>
-        <ellipse cx="36" cy="60" rx="12" ry="6"/><ellipse cx="84" cy="60" rx="12" ry="6"/>
-        <ellipse cx="43" cy="43" rx="5" ry="10" transform="rotate(-45 43 43)"/>
-        <ellipse cx="77" cy="77" rx="5" ry="10" transform="rotate(-45 77 77)"/>
-        <ellipse cx="77" cy="43" rx="5" ry="10" transform="rotate(45 77 43)"/>
-        <ellipse cx="43" cy="77" rx="5" ry="10" transform="rotate(45 43 77)"/>
-        <circle cx="60" cy="60" r="7"/>
+    <symbol id="logo-mark" viewBox="0 0 120 120">
+      <circle class="lm-ring" cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.5" pathLength="100"/>
+      <circle class="lm-dots" cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="0.6 4" stroke-linecap="round"/>
+      <g class="lm-laurel" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path class="lm-stem" d="M44 98 C28 88 22 70 28 50" pathLength="100"/>
+        <path class="lm-stem" d="M76 98 C92 88 98 70 92 50" pathLength="100"/>
       </g>
+      <g class="lm-leaves" fill="currentColor">
+        <ellipse cx="34" cy="90" rx="3" ry="7" transform="rotate(-55 34 90)"/>
+        <ellipse cx="27" cy="79" rx="3" ry="7" transform="rotate(-30 27 79)"/>
+        <ellipse cx="24" cy="66" rx="3" ry="7" transform="rotate(-10 24 66)"/>
+        <ellipse cx="26" cy="54" rx="2.6" ry="6" transform="rotate(12 26 54)"/>
+        <ellipse cx="86" cy="90" rx="3" ry="7" transform="rotate(55 86 90)"/>
+        <ellipse cx="93" cy="79" rx="3" ry="7" transform="rotate(30 93 79)"/>
+        <ellipse cx="96" cy="66" rx="3" ry="7" transform="rotate(10 96 66)"/>
+        <ellipse cx="94" cy="54" rx="2.6" ry="6" transform="rotate(-12 94 54)"/>
+      </g>
+      <path class="lm-flame" d="M60 12 C66 20 66 26 60 30 C54 26 54 20 60 12 Z" fill="currentColor"/>
+      <path class="lm-diya" d="M48 100 Q60 110 72 100 Z" fill="currentColor"/>
+      <text class="lm-mono" x="60" y="74" text-anchor="middle" fill="currentColor">H&amp;H</text>
+    </symbol>
+    <symbol id="flourish" viewBox="0 0 240 24">
+      <path d="M0 12 H86 M154 12 H240" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M86 12 C96 2 106 2 110 12 C106 22 96 22 86 12 M154 12 C144 2 134 2 130 12 C134 22 144 22 154 12" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M120 3 L128 12 L120 21 L112 12 Z" fill="currentColor"/>
     </symbol>
     <symbol id="icon-alert" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -38,11 +57,34 @@
       <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
       <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="icon-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
   </svg>
+
+  <!-- Preloader: only shown when JS runs (see .js in styles.css) -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-curtain preloader-curtain-top"></div>
+    <div class="preloader-curtain preloader-curtain-bottom"></div>
+    <div class="preloader-logo">
+      <svg class="logo-anim"><use href="#logo-mark"/></svg>
+      <p class="preloader-word">Haldi &amp; Hing</p>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="Haldi and Hing, back to top">HALDI<span>&amp;</span>HING</a>
+      <a class="logo" href="#home" aria-label="Haldi and Hing, back to top">
+        <svg class="logo-mark logo-anim" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="logo-text" aria-hidden="true">
+          <span class="logo-word">Haldi &amp; Hing</span>
+          <span class="logo-tag">Indian catering · Est. 1987</span>
+        </span>
+      </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
         <span class="nav-toggle-label">Menu</span>
@@ -50,177 +92,308 @@
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
           <li><a href="#menu">Menus</a></li>
+          <li><a href="#dishes">Dishes</a></li>
           <li><a href="#story">Our story</a></li>
-          <li><a href="#enquire" class="btn btn-primary btn-small">Get a quote</a></li>
+          <li><a href="#enquire" class="btn btn-gold btn-small">Get a quote</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
+  <a class="quick-tab" href="#enquire">Quick quote</a>
+
   <main id="main">
     <!-- 1. HERO -->
     <section id="home" class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Indian catering · Bengaluru · since 1987</p>
-          <p class="script" lang="hi">हल्दी और हींग</p>
-          <h1 id="hero-title" class="display">Haldi &amp; Hing</h1>
-          <p class="lede">Home-style Indian food for office lunches, poojas and weddings. Cooked fresh in one kitchen, served hot for 20 to 500 guests.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#enquire">Get an instant quote</a>
-            <a class="btn btn-secondary" href="#menu">See the menus</a>
-          </div>
-        </div>
-        <figure class="hero-art">
-          <svg viewBox="0 0 400 400" role="img" aria-labelledby="thali-title">
-            <title id="thali-title">Illustration of a steel thali with six small bowls, rice and roti</title>
-            <circle class="t-plate" cx="200" cy="200" r="186"/>
-            <circle class="t-rim" cx="200" cy="200" r="168"/>
-            <circle class="t-dots" cx="200" cy="200" r="176"/>
-            <g class="t-bowl"><circle cx="200" cy="80" r="44"/><circle class="t-food" cx="200" cy="80" r="30"/></g>
-            <g class="t-bowl"><circle cx="304" cy="140" r="44"/><circle class="t-food-soft" cx="304" cy="140" r="30"/></g>
-            <g class="t-bowl"><circle cx="304" cy="260" r="44"/><circle class="t-food" cx="304" cy="260" r="30"/></g>
-            <g class="t-bowl"><circle cx="200" cy="320" r="44"/><circle class="t-food-soft" cx="200" cy="320" r="30"/></g>
-            <g class="t-bowl"><circle cx="96" cy="260" r="44"/><circle class="t-food" cx="96" cy="260" r="30"/></g>
-            <circle class="t-roti" cx="96" cy="140" r="48"/>
-            <g class="t-roti-spots"><circle cx="80" cy="126" r="5"/><circle cx="108" cy="132" r="4"/><circle cx="94" cy="156" r="6"/><circle cx="116" cy="158" r="3"/></g>
-            <ellipse class="t-rice" cx="200" cy="200" rx="58" ry="46"/>
-            <use href="#plate" x="170" y="170" width="60" height="60" class="t-motif"/>
-          </svg>
+      <div class="hero-slides" id="hero-slides" aria-roledescription="carousel" aria-label="Haldi and Hing in pictures">
+        <figure class="hero-slide is-active" aria-roledescription="slide" aria-label="1 of 5">
+          <img src="https://images.unsplash.com/photo-1742281257687-092746ad6021?auto=format&fit=crop&q=70&w=1600"
+               srcset="https://images.unsplash.com/photo-1742281257687-092746ad6021?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1742281257687-092746ad6021?auto=format&fit=crop&q=70&w=1600 1600w, https://images.unsplash.com/photo-1742281257687-092746ad6021?auto=format&fit=crop&q=70&w=2400 2400w"
+               sizes="100vw" width="1600" height="1067" fetchpriority="high"
+               alt="A brass thali crowded with small bowls of curry, dal, rice, pickle and bread">
+          <figcaption><span class="hero-cap-script">A feast for every occasion</span>Thalis, curries &amp; breads</figcaption>
+        </figure>
+        <figure class="hero-slide" aria-roledescription="slide" aria-label="2 of 5">
+          <img src="https://images.unsplash.com/photo-1654922207993-2952fec328ae?auto=format&fit=crop&q=70&w=1600"
+               srcset="https://images.unsplash.com/photo-1654922207993-2952fec328ae?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1654922207993-2952fec328ae?auto=format&fit=crop&q=70&w=1600 1600w"
+               sizes="100vw" width="1600" height="2400" loading="lazy"
+               alt="A cook tossing a pan over a tall flame in a busy kitchen">
+          <figcaption><span class="hero-cap-script">Cooked to order</span>Fire, spice &amp; skill</figcaption>
+        </figure>
+        <figure class="hero-slide" aria-roledescription="slide" aria-label="3 of 5">
+          <img src="https://images.unsplash.com/photo-1722477936580-84aa10762b0b?auto=format&fit=crop&q=70&w=1600"
+               srcset="https://images.unsplash.com/photo-1722477936580-84aa10762b0b?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1722477936580-84aa10762b0b?auto=format&fit=crop&q=70&w=1600 1600w"
+               sizes="100vw" width="1600" height="1067" loading="lazy"
+               alt="A buffet line of polished chafing dishes with lids open">
+          <figcaption><span class="hero-cap-script">Served hot, served right</span>Buffets for 20 to 500</figcaption>
+        </figure>
+        <figure class="hero-slide" aria-roledescription="slide" aria-label="4 of 5">
+          <img src="https://images.unsplash.com/photo-1585742440646-60adcd5a06d0?auto=format&fit=crop&q=70&w=1600"
+               srcset="https://images.unsplash.com/photo-1585742440646-60adcd5a06d0?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1585742440646-60adcd5a06d0?auto=format&fit=crop&q=70&w=1600 1600w"
+               sizes="100vw" width="1600" height="1067" loading="lazy"
+               alt="A long banquet table with white linen and tall arrangements of white flowers">
+          <figcaption><span class="hero-cap-script">Weddings &amp; celebrations</span>Tables set like a palace</figcaption>
+        </figure>
+        <figure class="hero-slide" aria-roledescription="slide" aria-label="5 of 5">
+          <img src="https://images.unsplash.com/photo-1581600140682-d4e68c8cde32?auto=format&fit=crop&q=70&w=1600"
+               srcset="https://images.unsplash.com/photo-1581600140682-d4e68c8cde32?auto=format&fit=crop&q=70&w=800 800w, https://images.unsplash.com/photo-1581600140682-d4e68c8cde32?auto=format&fit=crop&q=70&w=1600 1600w"
+               sizes="100vw" width="1600" height="1067" loading="lazy"
+               alt="Cinnamon sticks, star anise, peppercorns and heaps of ground turmeric and chilli">
+          <figcaption><span class="hero-cap-script">Ground fresh each morning</span>Haldi, hing &amp; more</figcaption>
         </figure>
       </div>
-      <div class="wrap">
-        <ul class="facts">
-          <li><strong>20–500</strong><span>guests per event</span></li>
-          <li><strong>3</strong><span>menus, priced per guest</span></li>
-          <li><strong>0</strong><span>plastic plates, ever</span></li>
-        </ul>
+      <canvas class="hero-dust" aria-hidden="true"></canvas>
+
+      <div class="wrap hero-content">
+        <p class="script hero-script" data-reveal>Welcome to</p>
+        <h1 id="hero-title" class="hero-title" data-split>Haldi &amp; Hing</h1>
+        <svg class="flourish hero-flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="hero-lede" data-reveal>Home-style Indian food with five-star service. Office lunches, poojas and grand weddings, cooked fresh in one kitchen for 20 to 500 guests.</p>
+        <div class="hero-actions" data-reveal>
+          <a class="btn btn-gold magnetic" href="#enquire">Get an instant quote</a>
+          <a class="btn btn-ghost magnetic" href="#menu">Explore the menus</a>
+        </div>
       </div>
+
+      <div class="hero-controls wrap">
+        <div class="hero-caption" aria-hidden="true"></div>
+        <div class="carousel-buttons">
+          <button type="button" class="icon-btn" data-hero="prev" aria-label="Previous photo"><svg aria-hidden="true"><use href="#icon-prev"/></svg></button>
+          <button type="button" class="icon-btn" data-hero="pause" aria-label="Pause slideshow"><svg aria-hidden="true"><use href="#icon-pause"/></svg></button>
+          <button type="button" class="icon-btn" data-hero="next" aria-label="Next photo"><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+        </div>
+        <div class="hero-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <a class="scroll-cue" href="#menu" aria-label="Scroll to menus"><span aria-hidden="true"></span></a>
     </section>
 
     <!-- 2. MENUS & SERVICES -->
     <section id="menu" class="menu" aria-labelledby="menu-title">
+      <ul class="stats wrap" aria-label="Haldi and Hing in numbers">
+        <li><strong data-count="39">39</strong><span>years of cooking</span></li>
+        <li><strong data-count="500">500</strong><span>guests, at most</span></li>
+        <li><strong data-count="40">40</strong><span>cooks in one kitchen</span></li>
+        <li><strong data-count="0">0</strong><span>plastic plates, ever</span></li>
+      </ul>
+
+      <div class="ribbon" data-marquee>
+        <button type="button" class="marquee-pause icon-btn icon-btn-small" aria-label="Pause moving text"><svg aria-hidden="true"><use href="#icon-pause"/></svg></button>
+        <div class="marquee-track">
+          <p class="marquee-group">
+            <span lang="hi">पनीर टिक्का</span><span>Paneer Tikka</span><span lang="hi">दाल मखनी</span><span>Dal Makhani</span><span lang="hi">दम बिरयानी</span><span>Dum Biryani</span><span lang="hi">मसाला दोसा</span><span>Masala Dosa</span><span lang="hi">छोले भटूरे</span><span>Chole Bhature</span><span lang="hi">गाजर का हलवा</span><span>Gajar Halwa</span>
+          </p>
+        </div>
+      </div>
+
       <div class="wrap">
-        <p class="eyebrow">Menus &amp; services</p>
-        <h2 id="menu-title" class="display-md">Three menus, one kitchen</h2>
-        <p class="section-lede">Pick a menu, tell us the guest count, and the price is fixed per guest. Groups of 150 or more get 10% off. Every booking comes with serving staff, steel or banana-leaf serveware and clean-up.</p>
+        <header class="section-head" data-reveal>
+          <p class="script script-dark">Great food, great times</p>
+          <h2 id="menu-title" class="section-title">Three menus, one kitchen</h2>
+          <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+          <p class="section-lede">Pick a menu, tell us the guest count, and the price is fixed per guest. Groups of 150 or more get 10% off. Every booking comes with uniformed serving staff, steel or banana-leaf serveware and clean-up.</p>
+        </header>
 
         <ul class="packages">
-          <li class="package">
-            <h3>Tiffin Lunch</h3>
-            <p class="price"><strong>₹450</strong> per guest</p>
-            <p>For office lunches and small get-togethers.</p>
-            <ul class="includes">
-              <li>Dal of the day, one sabzi, jeera rice</li>
-              <li>Phulkas, salad, pickle and papad</li>
-              <li>One sweet</li>
-            </ul>
+          <li class="package tilt" data-reveal>
+            <div class="package-photo">
+              <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=70&w=800"
+                   srcset="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&q=70&w=960 960w"
+                   sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw" width="960" height="720" loading="lazy"
+                   alt="A steel tray with rotis and portions of curry and sabzi">
+            </div>
+            <div class="package-body">
+              <p class="script script-dark package-script">for the office</p>
+              <h3>Tiffin Lunch</h3>
+              <p class="price"><strong>₹450</strong> per guest</p>
+              <ul class="includes">
+                <li>Dal of the day, one sabzi, jeera rice</li>
+                <li>Phulkas, salad, pickle and papad</li>
+                <li>One sweet</li>
+              </ul>
+              <button type="button" class="btn btn-dark btn-block" data-pick="tiffin">Quote this menu<span class="visually-hidden">: Tiffin Lunch</span></button>
+            </div>
           </li>
-          <li class="package package-featured">
-            <p class="tag">Most booked</p>
-            <h3>Festive Thali</h3>
-            <p class="price"><strong>₹850</strong> per guest</p>
-            <p>For birthdays, poojas and housewarmings.</p>
-            <ul class="includes">
-              <li>Two starters and a welcome drink</li>
-              <li>Three mains, pulao and two breads</li>
-              <li>Live chaat counter, two sweets</li>
-            </ul>
+          <li class="package package-featured tilt" data-reveal>
+            <p class="ribbon-tag">Most booked</p>
+            <div class="package-photo">
+              <img src="https://images.unsplash.com/photo-1589778655375-3e622a9fc91c?auto=format&fit=crop&q=70&w=800"
+                   srcset="https://images.unsplash.com/photo-1589778655375-3e622a9fc91c?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1589778655375-3e622a9fc91c?auto=format&fit=crop&q=70&w=960 960w"
+                   sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw" width="960" height="720" loading="lazy"
+                   alt="A festive steel thali with rice, curries, raita and sweets in small bowls">
+            </div>
+            <div class="package-body">
+              <p class="script package-script">for the family</p>
+              <h3>Festive Thali</h3>
+              <p class="price"><strong>₹850</strong> per guest</p>
+              <ul class="includes">
+                <li>Two starters and a welcome drink</li>
+                <li>Three mains, pulao and two breads</li>
+                <li>Live chaat counter, two sweets</li>
+              </ul>
+              <button type="button" class="btn btn-gold btn-block" data-pick="festive">Quote this menu<span class="visually-hidden">: Festive Thali</span></button>
+            </div>
           </li>
-          <li class="package">
-            <h3>Grand Mandap</h3>
-            <p class="price"><strong>₹1,400</strong> per guest</p>
-            <p>For weddings and big celebrations.</p>
-            <ul class="includes">
-              <li>Four starters and a live tandoor</li>
-              <li>Five mains, dum biryani, breads</li>
-              <li>Three sweets and a paan counter</li>
-            </ul>
+          <li class="package tilt" data-reveal>
+            <div class="package-photo">
+              <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=70&w=800"
+                   srcset="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=70&w=960 960w"
+                   sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw" width="960" height="720" loading="lazy"
+                   alt="A banquet buffet of silver chafing dishes">
+            </div>
+            <div class="package-body">
+              <p class="script script-dark package-script">for the wedding</p>
+              <h3>Grand Mandap</h3>
+              <p class="price"><strong>₹1,400</strong> per guest</p>
+              <ul class="includes">
+                <li>Four starters and a live tandoor</li>
+                <li>Five mains, dum biryani, breads</li>
+                <li>Three sweets and a paan counter</li>
+              </ul>
+              <button type="button" class="btn btn-dark btn-block" data-pick="grand">Quote this menu<span class="visually-hidden">: Grand Mandap</span></button>
+            </div>
           </li>
         </ul>
+      </div>
 
-        <h3 class="subhead">Dishes people ask for by name</h3>
-        <ul class="dishes">
-          <li class="dish dish-brand">
-            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
-            <p class="script" lang="hi">पनीर टिक्का</p>
+      <!-- Dish carousel -->
+      <div id="dishes" class="dishes-band">
+        <div class="wrap">
+          <header class="section-head section-head-row" data-reveal>
+            <div>
+              <p class="script">Signature plates</p>
+              <h3 class="section-title section-title-sm">Dishes people ask for by name</h3>
+            </div>
+            <div class="carousel-buttons">
+              <button type="button" class="icon-btn" data-dish="prev" aria-label="Previous dishes"><svg aria-hidden="true"><use href="#icon-prev"/></svg></button>
+              <button type="button" class="icon-btn" data-dish="pause" aria-label="Pause dish carousel"><svg aria-hidden="true"><use href="#icon-pause"/></svg></button>
+              <button type="button" class="icon-btn" data-dish="next" aria-label="Next dishes"><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+            </div>
+          </header>
+        </div>
+        <ul class="dish-track" id="dish-track" aria-roledescription="carousel" aria-label="Signature dishes" tabindex="0">
+          <li class="dish" aria-roledescription="slide" aria-label="1 of 6">
+            <div class="dish-photo"><img src="https://images.unsplash.com/photo-1793093399980-78c115de8377?auto=format&fit=crop&q=70&w=720" srcset="https://images.unsplash.com/photo-1793093399980-78c115de8377?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1793093399980-78c115de8377?auto=format&fit=crop&q=70&w=960 960w" sizes="(min-width: 48rem) 26rem, 80vw" width="720" height="900" loading="lazy" alt="Paneer tikka with charred peppers and onion rings on a floral plate"></div>
+            <p class="dish-hi" lang="hi">पनीर टिक्का</p>
             <h4>Paneer Tikka</h4>
             <p>Cottage cheese in hung-curd marinade, charred in the tandoor, mint chutney.</p>
           </li>
-          <li class="dish dish-soft">
-            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
-            <p class="script" lang="hi">दाल मखनी</p>
+          <li class="dish" aria-roledescription="slide" aria-label="2 of 6">
+            <div class="dish-photo"><img src="https://images.unsplash.com/photo-1789983665266-f1a6ea13b311?auto=format&fit=crop&q=70&w=720" srcset="https://images.unsplash.com/photo-1789983665266-f1a6ea13b311?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1789983665266-f1a6ea13b311?auto=format&fit=crop&q=70&w=960 960w" sizes="(min-width: 48rem) 26rem, 80vw" width="720" height="900" loading="lazy" alt="Dal makhani in a black pot with a swirl of cream and butter"></div>
+            <p class="dish-hi" lang="hi">दाल मखनी</p>
             <h4>Dal Makhani</h4>
-            <p>Black urad slow-cooked overnight on the embers, finished with butter.</p>
+            <p>Black urad slow-cooked overnight on the embers, finished with butter and cream.</p>
           </li>
-          <li class="dish dish-brand">
-            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
-            <p class="script" lang="hi">दम बिरयानी</p>
+          <li class="dish" aria-roledescription="slide" aria-label="3 of 6">
+            <div class="dish-photo"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=70&w=720" srcset="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&q=70&w=960 960w" sizes="(min-width: 48rem) 26rem, 80vw" width="720" height="900" loading="lazy" alt="Biryani in a brass bowl topped with fried onions and herbs"></div>
+            <p class="dish-hi" lang="hi">दम बिरयानी</p>
             <h4>Dum Biryani</h4>
-            <p>Long-grain rice and vegetables or chicken, sealed with dough and steamed.</p>
+            <p>Long-grain rice layered with vegetables or chicken, sealed with dough and steamed.</p>
           </li>
-          <li class="dish dish-soft">
-            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
-            <p class="script" lang="hi">बिसी बेले भात</p>
-            <h4>Bisi Bele Bath</h4>
-            <p>Our Bengaluru kitchen's own: rice, lentils and vegetables with a hing tempering.</p>
+          <li class="dish" aria-roledescription="slide" aria-label="4 of 6">
+            <div class="dish-photo"><img src="https://images.unsplash.com/photo-1694849789325-914b71ab4075?auto=format&fit=crop&q=70&w=720" srcset="https://images.unsplash.com/photo-1694849789325-914b71ab4075?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1694849789325-914b71ab4075?auto=format&fit=crop&q=70&w=960 960w" sizes="(min-width: 48rem) 26rem, 80vw" width="720" height="900" loading="lazy" alt="A crisp dosa with coconut chutney and sambar on a banana leaf"></div>
+            <p class="dish-hi" lang="hi">मसाला दोसा</p>
+            <h4>Masala Dosa</h4>
+            <p>Our Bengaluru kitchen's pride: a paper-thin crêpe, potato masala, sambar, chutney.</p>
           </li>
-          <li class="dish dish-brand">
-            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
-            <p class="script" lang="hi">छोले कुलचे</p>
-            <h4>Chole Kulche</h4>
-            <p>Spiced chickpeas with soft kulchas fresh off the tawa, pickled onion.</p>
+          <li class="dish" aria-roledescription="slide" aria-label="5 of 6">
+            <div class="dish-photo"><img src="https://images.unsplash.com/photo-1788602564560-9bcbf0f9acb6?auto=format&fit=crop&q=70&w=720" srcset="https://images.unsplash.com/photo-1788602564560-9bcbf0f9acb6?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1788602564560-9bcbf0f9acb6?auto=format&fit=crop&q=70&w=960 960w" sizes="(min-width: 48rem) 26rem, 80vw" width="720" height="900" loading="lazy" alt="Chana masala garnished with coriander and ginger, beside a puffed bhatura"></div>
+            <p class="dish-hi" lang="hi">छोले भटूरे</p>
+            <h4>Chole Bhature</h4>
+            <p>Spiced chickpeas with puffed, golden bhature straight out of the kadai.</p>
           </li>
-          <li class="dish dish-soft">
-            <svg class="dish-plate" aria-hidden="true"><use href="#plate"/></svg>
-            <p class="script" lang="hi">गाजर का हलवा</p>
+          <li class="dish" aria-roledescription="slide" aria-label="6 of 6">
+            <div class="dish-photo"><img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?auto=format&fit=crop&q=70&w=720" srcset="https://images.unsplash.com/photo-1517244683847-7456b63c5969?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1517244683847-7456b63c5969?auto=format&fit=crop&q=70&w=960 960w" sizes="(min-width: 48rem) 26rem, 80vw" width="720" height="900" loading="lazy" alt="Carrot halwa on a gold-rimmed saucer, topped with nuts"></div>
+            <p class="dish-hi" lang="hi">गाजर का हलवा</p>
             <h4>Gajar Halwa</h4>
-            <p>Winter carrots cooked down in milk and ghee, cardamom and cashew.</p>
+            <p>Winter carrots cooked down in milk and ghee, with cardamom and cashew.</p>
           </li>
         </ul>
+        <div class="wrap"><div class="dish-progress" aria-hidden="true"><span></span></div></div>
+      </div>
 
-        <div id="story" class="story">
-          <h3 class="subhead">Our story: from one tiffin to five hundred plates</h3>
-          <ol class="timeline">
-            <li>
+      <!-- Story timeline -->
+      <div id="story" class="story wrap">
+        <header class="section-head" data-reveal>
+          <p class="script script-dark">Our story</p>
+          <h3 class="section-title section-title-sm">From one tiffin to five hundred plates</h3>
+          <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+        </header>
+        <ol class="timeline">
+          <li class="moment" data-reveal>
+            <div class="moment-photo"><img src="https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width: 48rem) 45vw, 92vw" width="900" height="600" loading="lazy" alt="Bowls of whole and ground spices on a dark table"></div>
+            <div class="moment-text">
               <p class="year" aria-hidden="true">1987</p>
               <h4><span class="visually-hidden">1987: </span>Ammamma's tiffins</h4>
               <p>Shanta Rao packs twelve steel tiffins a day for her neighbours. Her rule: every dal gets a pinch of hing, fried in ghee, last thing before the lid goes on.</p>
-            </li>
-            <li>
+            </div>
+          </li>
+          <li class="moment" data-reveal>
+            <div class="moment-photo"><img src="https://images.unsplash.com/photo-1680490964889-67a5ab8d8b54?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1680490964889-67a5ab8d8b54?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1680490964889-67a5ab8d8b54?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width: 48rem) 45vw, 92vw" width="900" height="600" loading="lazy" alt="Ghee poured into a sacred fire at a wedding, with marigold garlands"></div>
+            <div class="moment-text">
               <p class="year" aria-hidden="true">1998</p>
               <h4><span class="visually-hidden">1998: </span>The first wedding</h4>
               <p>A neighbour's daughter gets married and asks for "the tiffin food, for 300". The family cooks for three days on borrowed stoves.</p>
-            </li>
-            <li>
+            </div>
+          </li>
+          <li class="moment" data-reveal>
+            <div class="moment-photo"><img src="https://images.unsplash.com/photo-1515931215890-366d3990cf8d?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1515931215890-366d3990cf8d?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1515931215890-366d3990cf8d?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width: 48rem) 45vw, 92vw" width="900" height="600" loading="lazy" alt="Food frying in a wide iron kadai over a fire"></div>
+            <div class="moment-text">
               <p class="year" aria-hidden="true">2011</p>
               <h4><span class="visually-hidden">2011: </span>A name on the door</h4>
               <p>Her grandson opens a proper kitchen and names it after the two spices she never cooked without: haldi for colour, hing for depth.</p>
-            </li>
-            <li>
+            </div>
+          </li>
+          <li class="moment" data-reveal>
+            <div class="moment-photo"><img src="https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1742281258189-3b933879867a?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width: 48rem) 45vw, 92vw" width="900" height="600" loading="lazy" alt="A brass platter of curries and rice served on a banana leaf"></div>
+            <div class="moment-text">
               <p class="year" aria-hidden="true">2019</p>
               <h4><span class="visually-hidden">2019: </span>No more plastic</h4>
               <p>Every event moves to steel thalis and banana leaves. Leftovers go to a partner community kitchen the same night.</p>
-            </li>
-            <li>
+            </div>
+          </li>
+          <li class="moment" data-reveal>
+            <div class="moment-photo"><img src="https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?auto=format&fit=crop&q=70&w=900" srcset="https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?auto=format&fit=crop&q=70&w=480 480w, https://images.unsplash.com/photo-1742281257707-0c7f7e5ca9c6?auto=format&fit=crop&q=70&w=900 900w" sizes="(min-width: 48rem) 45vw, 92vw" width="900" height="600" loading="lazy" alt="Several full thalis laid out side by side"></div>
+            <div class="moment-text">
               <p class="year" aria-hidden="true">Today</p>
               <h4><span class="visually-hidden">Today: </span>Forty cooks, same rule</h4>
               <p>Three menus and up to 500 guests, and the hing still goes in last.</p>
-            </li>
-          </ol>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Photo marquee -->
+      <div class="gallery" data-marquee aria-label="More from the kitchen">
+        <button type="button" class="marquee-pause icon-btn icon-btn-small" aria-label="Pause moving photos"><svg aria-hidden="true"><use href="#icon-pause"/></svg></button>
+        <div class="marquee-track">
+          <ul class="marquee-group">
+            <li><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&q=70&w=600&h=450" width="600" height="450" loading="lazy" alt="Tandoori paneer and vegetables on a skillet"></li>
+            <li><img src="https://images.unsplash.com/photo-1666001120694-3ebe8fd207be?auto=format&fit=crop&q=70&w=600&h=450" width="600" height="450" loading="lazy" alt="Crisp fried pakoras on a white plate"></li>
+            <li><img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&q=70&w=600&h=450" width="600" height="450" loading="lazy" alt="Chicken biryani on a white plate with raita"></li>
+            <li><img src="https://images.unsplash.com/photo-1695568181440-aca4dac18650?auto=format&fit=crop&q=70&w=600&h=450" width="600" height="450" loading="lazy" alt="Syrupy jalebi-style sweets in an ornate metal bowl"></li>
+            <li><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&q=70&w=600&h=450" width="600" height="450" loading="lazy" alt="Whole spices and dried chillies scattered on white wood"></li>
+            <li><img src="https://images.unsplash.com/photo-1565556250026-9ba22083e3e0?auto=format&fit=crop&q=70&w=600&h=450" width="600" height="450" loading="lazy" alt="Bowls of curry and rice laid out on a restaurant table"></li>
+            <li><img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&q=70&w=600&h=450" width="600" height="450" loading="lazy" alt="A dosa served with sambar and three chutneys"></li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- 3. ENQUIRY -->
     <section id="enquire" class="enquire" aria-labelledby="enquire-title">
+      <div class="enquire-bg" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1581600140682-d4e68c8cde32?auto=format&fit=crop&q=60&w=1600" width="1600" height="1067" loading="lazy" alt="">
+      </div>
       <div class="wrap">
-        <p class="eyebrow">Enquiry</p>
-        <h2 id="enquire-title" class="display-md">Plan your event</h2>
-        <p class="section-lede">Fill this in for an instant estimate. This is a demo: nothing you type leaves your browser.</p>
+        <header class="section-head section-head-light" data-reveal>
+          <p class="script">Let's plan your feast</p>
+          <h2 id="enquire-title" class="section-title">Plan your event</h2>
+          <svg class="flourish" aria-hidden="true"><use href="#flourish"/></svg>
+          <p class="section-lede">Fill this in for an instant estimate. This is a demo: nothing you type leaves your browser.</p>
+        </header>
 
         <div class="enquire-grid">
-          <form id="quote-form" class="quote-form" method="post" novalidate>
+          <form id="quote-form" class="quote-form" method="post" novalidate data-reveal>
             <div id="error-summary" class="error-summary" tabindex="-1" hidden>
               <h3 class="status-title"><svg class="icon" aria-hidden="true"><use href="#icon-alert"/></svg> <span id="error-summary-title">Please fix these</span></h3>
               <ul></ul>
@@ -285,15 +458,16 @@
               </div>
             </div>
 
-            <button class="btn btn-primary btn-block" type="submit" disabled>Send enquiry</button>
+            <button class="btn btn-dark btn-block btn-large" type="submit" disabled>Send enquiry</button>
             <noscript><p class="hint">The quote and the form need JavaScript turned on.</p></noscript>
           </form>
 
           <aside class="side">
-            <div class="quote-card" aria-labelledby="quote-title">
-              <h3 id="quote-title">Your estimate</h3>
+            <div class="quote-card" aria-labelledby="quote-title" data-reveal>
+              <p class="script quote-script">Your estimate</p>
+              <h3 id="quote-title" class="visually-hidden">Your estimate</h3>
               <div id="quote-output" aria-live="polite">
-                <p class="quote-empty">Enter a guest count and pick a menu to see a price.</p>
+                <p class="quote-empty">Enter 20 to 500 guests and pick a menu to see a price.</p>
               </div>
               <p class="quote-note">Estimate before GST. We confirm the final price after a call.</p>
             </div>
@@ -301,10 +475,10 @@
             <div id="success" class="success" role="status" tabindex="-1" hidden>
               <h3 class="status-title"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> <span>Enquiry ready</span></h3>
               <p id="success-text"></p>
-              <button type="button" class="btn btn-secondary btn-small" id="new-enquiry">Start a new enquiry</button>
+              <button type="button" class="btn btn-dark btn-small" id="new-enquiry">Start a new enquiry</button>
             </div>
 
-            <address class="contact">
+            <address class="contact" data-reveal>
               <h3>Or talk to us</h3>
               <p>14 Jeera Lane, Indiranagar<br>Bengaluru 560000</p>
               <p><a href="mailto:hello@haldiandhing.example">hello@haldiandhing.example</a></p>
@@ -313,18 +487,50 @@
           </aside>
         </div>
       </div>
+      <canvas class="confetti" aria-hidden="true"></canvas>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="brand brand-footer">HALDI<span>&amp;</span>HING</p>
-      <p>Haldi &amp; Hing is a fictional business made for a web development assessment. Its people, prices, address and story are invented.</p>
-      <p><a href="#home">Back to top</a></p>
+      <div class="footer-brand">
+        <svg class="footer-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <p class="logo-word footer-word">Haldi &amp; Hing</p>
+        <p>Haldi &amp; Hing is a fictional business made for a web development assessment. Its people, prices, address and story are invented.</p>
+        <p><a href="#home">Back to top</a></p>
+      </div>
+      <div class="credits">
+        <h2 class="credits-title">Photo credits</h2>
+        <p>Stock photos from <a href="https://unsplash.com/license">Unsplash</a>, free to use. They do not show this business. Photographers:
+          <a href="https://unsplash.com/@zoshuacolah">@zoshuacolah</a>,
+          <a href="https://unsplash.com/@shootdelicious">@shootdelicious</a>,
+          <a href="https://unsplash.com/@ep_petrus">@ep_petrus</a>,
+          <a href="https://unsplash.com/@bigpsfan">@bigpsfan</a>,
+          <a href="https://unsplash.com/@marionb_photography">@marionb_photography</a>,
+          <a href="https://unsplash.com/@gmalhotra">@gmalhotra</a>,
+          <a href="https://unsplash.com/@barunghosh">@barunghosh</a>,
+          <a href="https://unsplash.com/@saile_ilyas">@saile_ilyas</a>,
+          <a href="https://unsplash.com/@mutedmoments">@mutedmoments</a>,
+          <a href="https://unsplash.com/@chetanya_designs">@chetanya_designs</a>,
+          <a href="https://unsplash.com/@jadhav24omkar">@jadhav24omkar</a>,
+          <a href="https://unsplash.com/@nisharamesh">@nisharamesh</a>,
+          <a href="https://unsplash.com/@anjurnath">@anjurnath</a>,
+          <a href="https://unsplash.com/@awesomesauce_creative">@awesomesauce_creative</a>,
+          <a href="https://unsplash.com/@rani_george532">@rani_george532</a>,
+          <a href="https://unsplash.com/@sonance">@sonance</a>,
+          <a href="https://unsplash.com/@rupa_venketa_vardhan">@rupa_venketa_vardhan</a>,
+          <a href="https://unsplash.com/@shreyaksingh">@shreyaksingh</a>,
+          <a href="https://unsplash.com/@countingframez">@countingframez</a>,
+          <a href="https://unsplash.com/@ratulghoshr">@ratulghoshr</a>,
+          <a href="https://unsplash.com/@outcast_india">@outcast_india</a>,
+          <a href="https://unsplash.com/@paul19977">@paul19977</a>.
+        </p>
+      </div>
     </div>
   </footer>
 
   <script src="js/quote.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

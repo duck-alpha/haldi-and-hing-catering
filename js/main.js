@@ -8,6 +8,9 @@
   const setNav = open => {
     toggle.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
+    document.querySelector('.site-header').classList.toggle('is-open', open);
+    // The mobile menu covers the page: keep keyboard focus out of what is behind it.
+    for (const el of document.querySelectorAll('main, .site-footer, .quick-tab, .logo')) el.inert = open;
   };
   toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', e => { if (e.target.closest('a')) setNav(false); });
@@ -61,10 +64,32 @@
     }));
   }
 
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let shownTotal = 0;
+  let lastKey = '';
+
+  // Visual count-up only; screen readers get the final total from the hidden span.
+  function countTo(el, to) {
+    const from = shownTotal;
+    shownTotal = to;
+    if (calm.matches || from === to) { el.textContent = formatINR(to); return; }
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / 700);
+      el.textContent = formatINR(Math.round(from + (to - from) * (1 - (1 - t) ** 3)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   function renderQuote() {
     const v = values();
     const q = calcQuote(v.guests, v.package);
+    const key = q ? `${q.guests}|${v.package}` : '';
+    if (key === lastKey) return; // avoid re-announcing an unchanged quote
+    lastKey = key;
     if (!q) {
+      shownTotal = 0;
       output.innerHTML = '<p class="quote-empty">Enter 20 to 500 guests and pick a menu to see a price.</p>';
       return;
     }
@@ -74,8 +99,20 @@
         <div class="quote-row"><dt>Subtotal</dt><dd>${formatINR(q.subtotal)}</dd></div>
         ${q.discount ? `<div class="quote-row"><dt>150+ guests, 10% off</dt><dd>− ${formatINR(q.discount)}</dd></div>` : ''}
       </dl>
-      <p class="quote-total">${formatINR(q.total)}</p>`;
+      <p class="quote-total is-bumped"><span class="visually-hidden">Total ${formatINR(q.total)}</span><span aria-hidden="true" class="quote-count"></span></p>`;
+    countTo(output.querySelector('.quote-count'), q.total);
   }
+
+  /* "Quote this menu" buttons on the package cards */
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-pick]');
+    if (!btn) return;
+    const radio = form.querySelector(`input[name="package"][value="${btn.dataset.pick}"]`);
+    radio.checked = true;
+    renderQuote();
+    document.getElementById('enquire').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+    radio.focus({ preventScroll: true });
+  });
 
   form.addEventListener('input', () => {
     renderQuote();
@@ -99,6 +136,7 @@
     success.hidden = false;
     form.hidden = true;
     success.focus();
+    if (window.HHMotion) window.HHMotion.burst(); // decorative; the form works without motion.js
   });
 
   document.getElementById('new-enquiry').addEventListener('click', () => {
