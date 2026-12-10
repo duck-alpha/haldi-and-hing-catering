@@ -119,7 +119,7 @@
   if (dust && !calm) {
     const ctx = dust.getContext('2d');
     const colors = [tok('primary-200'), tok('primary-300'), tok('primary-100')];
-    let w, h, parts = [], visible = true, mouse = { x: -999, y: -999 };
+    let w, h, parts = [], visible = true, running = false, mouse = { x: -999, y: -999 };
     const resize = () => {
       const dpr = Math.min(2, devicePixelRatio || 1);
       w = dust.clientWidth; h = dust.clientHeight;
@@ -132,7 +132,8 @@
       }));
     };
     const frame = () => {
-      if (!visible) return;
+      if (!visible || hero.classList.contains('is-paused')) { running = false; return; }
+      running = true;
       ctx.clearRect(0, 0, w, h);
       for (const p of parts) {
         const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
@@ -151,7 +152,10 @@
     addEventListener('resize', resize);
     hero.addEventListener('pointermove', e => { const r = dust.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
     hero.addEventListener('pointerleave', () => { mouse = { x: -999, y: -999 }; });
-    new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) frame(); }).observe(hero);
+    const resume = () => { if (!running) frame(); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; resume(); }).observe(hero);
+    // The slideshow pause button also stops the dust (it toggles .is-paused on the hero)
+    new MutationObserver(resume).observe(hero, { attributes: true, attributeFilter: ['class'] });
     frame();
   }
 

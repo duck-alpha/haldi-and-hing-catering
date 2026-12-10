@@ -80,7 +80,7 @@ Build
 - [x] Live guest-count quote (pure function, unit tested)
 - [x] Validation with inline messages, icon + text (not color alone), error summary
 - [x] No data leaves the browser (no action, no fetch, preventDefault)
-- [x] Fictional content and self-made SVG assets only
+- [x] Fictional content (v1: self-made SVG art; v2: credited stock photos, labelled as not this business)
 
 Test
 - [x] Unit tests pass (`node --test`)

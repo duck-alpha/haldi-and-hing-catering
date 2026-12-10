@@ -9,7 +9,11 @@
   <script>
     document.documentElement.classList.add('js');
     // Safety net: never leave the preloader up, even if motion.js fails to load.
-    setTimeout(function () { document.documentElement.classList.add('is-loaded'); }, 3000);
+    setTimeout(function () {
+      document.documentElement.classList.add('is-loaded');
+      // motion.js sets HHMotion once reveals are wired; if it never ran, show everything.
+      if (!window.HHMotion) document.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+    }, 3000);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
