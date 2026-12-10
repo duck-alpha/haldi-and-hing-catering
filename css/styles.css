@@ -229,7 +229,7 @@ button { font: inherit; }
 .ribbon [lang="hi"] { font-family: "Tiro Devanagari Hindi", serif; font-style: normal; }
 .ribbon .marquee-group span:not([lang])::after { content: "✦"; margin-left: 2.5rem; font-style: normal; font-size: .6em; vertical-align: middle; }
 
-.menu > .wrap:first-of-type { padding-top: 5rem; }
+.menu-intro { padding-top: 5rem; }
 .packages { display: grid; gap: 1.75rem; padding-bottom: 6rem; }
 .package { position: relative; background: var(--bg-surface); border: 1px solid var(--border-default); display: flex; flex-direction: column; transform: perspective(900px) translateY(var(--lift, 0)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out, box-shadow .3s; }
 .package:hover { box-shadow: 0 2rem 3rem -1.5rem var(--scrim-strong); }
