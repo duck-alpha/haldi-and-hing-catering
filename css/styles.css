@@ -76,7 +76,7 @@ button { font: inherit; }
 .logo-text { display: flex; flex-direction: column; line-height: 1; }
 .logo-word { font-family: "Great Vibes", cursive; font-size: clamp(1.5rem, 6vw, 1.875rem); color: var(--text-accent-on-dark); line-height: 1; white-space: nowrap; }
 .logo-tag { font-size: .625rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--text-on-dark-muted); margin-top: .25rem; }
-.lm-mono { font-family: "Great Vibes", cursive; font-size: 34px; }
+.lm-mono { font-family: "Great Vibes", cursive; font-size: 17px; } /* fits inside the laurel (~60 of 120 units) */
 
 /* Logo draw-on animation (header + preloader) */
 .logo-anim .lm-ring, .logo-anim .lm-stem { stroke-dasharray: 100; stroke-dashoffset: 0; }
