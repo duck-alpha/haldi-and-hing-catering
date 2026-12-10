@@ -1,5 +1,6 @@
 /* Layout and components. Colors come only from tokens.css aliases. */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; } /* flex/grid rules below must not unhide */
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -204,7 +205,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 }
 .choice:hover { border-color: var(--border-strong); background: var(--btn-secondary-bg-hover); }
 .choice:has(input:checked) { border-color: var(--border-strong); background: var(--bg-brand-soft); color: var(--text-on-brand-soft); }
-.choice input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; accent-color: var(--primary-500); flex: none; }
+.choice input { width: 1.25rem; height: 1.25rem; min-height: 0; margin: 0; accent-color: var(--border-strong); flex: none; }
 .choice small { display: block; font-weight: 400; color: var(--text-secondary); font-size: .875rem; }
 fieldset[aria-invalid="true"] .choice { border-color: var(--status-error-border); }
 
@@ -219,7 +220,7 @@ fieldset[aria-invalid="true"] .choice { border-color: var(--status-error-border)
 .quote-card { background: var(--btn-primary-bg-active); color: var(--text-on-inverse); padding: 1.5rem; }
 .quote-card h3 { color: var(--text-on-inverse); font-size: 1.25rem; }
 .quote-card dl { margin: 0; }
-.quote-row { display: flex; justify-content: space-between; gap: 1rem; padding: .375rem 0; border-bottom: 1px solid var(--primary-500); }
+.quote-row { display: flex; justify-content: space-between; gap: 1rem; padding: .375rem 0; border-bottom: 1px solid var(--border-on-inverse); }
 .quote-row dt { color: var(--text-link-on-inverse); }
 .quote-row dd { margin: 0; font-weight: 700; text-align: right; }
 .quote-total { font-family: "Anton", Impact, sans-serif; font-size: clamp(2.5rem, 9vw, 3.5rem); line-height: 1; margin: 1rem 0 .25rem; }

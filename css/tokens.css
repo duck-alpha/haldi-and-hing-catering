@@ -57,6 +57,7 @@
   --border-default: var(--neutral-300);
   --border-input: var(--neutral-500);
   --border-strong: var(--primary-500);
+  --border-on-inverse: var(--primary-500); /* dividers inside the dark quote card */
 
   --btn-primary-bg: var(--primary-500);
   --btn-primary-bg-hover: var(--primary-600);

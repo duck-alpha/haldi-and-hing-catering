@@ -2,7 +2,8 @@
 
 One source of truth: [`css/tokens.css`](../css/tokens.css). No other file contains a color value
 (checked with `grep -nE '#[0-9a-fA-F]{3,8}\b|rgba?\(' css/styles.css js/*.js index.html`).
-Components use the **aliases**, not raw shades.
+UI components use the **aliases**, not raw shades. The only exception is the SVG artwork
+(thali and plate motif), which picks palette shades directly because it is illustration, not UI.
 
 ## Why blue
 
@@ -55,7 +56,7 @@ Status is never shown by color alone: every error and success message has an ico
 `--bg-default`, `--bg-subtle`, `--bg-surface`, `--bg-brand`, `--bg-brand-soft`, `--bg-inverse`,
 `--text-primary`, `--text-body`, `--text-secondary`, `--text-brand`, `--text-on-brand`,
 `--text-on-brand-soft`, `--text-on-inverse`, `--text-link-on-inverse`, `--text-decor`,
-`--border-default`, `--border-input`, `--border-strong`,
+`--border-default`, `--border-input`, `--border-strong`, `--border-on-inverse`,
 `--btn-primary-bg` / `-hover` / `-active`, `--btn-primary-text`, `--btn-secondary-text`,
 `--btn-secondary-bg-hover`, `--btn-disabled-bg`, `--btn-disabled-text`,
 `--focus-ring`, `--focus-ring-on-dark`, `--status-*`.
